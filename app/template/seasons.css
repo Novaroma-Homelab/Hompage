@@ -2,10 +2,26 @@
 
 html[data-season] body { transition: background-color .6s, color .6s; }
 
-html[data-season="spring"] { --bg: #f3faf1; --main: #2f5d3a; --text: #14301b; --accent: #f9d9e4; --muted: #7fa38a; }
-html[data-season="summer"] { --bg: #fffbe8; --main: #8a4b08; --text: #3d2102; --accent: #ffe08a; --muted: #c4975a; }
-html[data-season="autumn"] { --bg: #fbf3e6; --main: #7a3410; --text: #3a1706; --accent: #f1c58b; --muted: #b58a63; }
-html[data-season="winter"] { --bg: #eef4fb; --main: #25415f; --text: #0f2236; --accent: #cfe2f5; --muted: #7f97b2; }
+/* Brand core (main, text, accent) never changes by season; bg, muted and the season fill do. */
+html[data-season="spring"] { --bg: #fbf3f6; --muted: #8e6271; --season: #f5c2d6; --season-ink: #d02267; }
+html[data-season="summer"] { --bg: #fdf8ea; --muted: #836e42; --season: #ffd66b; --season-ink: #916900; }
+html[data-season="autumn"] { --bg: #f8f0e6; --muted: #85664c; --season: #e8a63d; --season-ink: #946212; }
+html[data-season="winter"] { --bg: #f1f5fa; --muted: #5c7084; --season: #bfdcf5; --season-ink: #1d71b9; }
+
+/* Dark appearance follows the system setting. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #1b0e0f; --main: #eee3c9; --text: #fff8ea; --accent: #6e3338; --muted: #b7a68b;
+    --season: #6e3338; --season-ink: #eee3c9;
+    --btn-pressed: #cfc2a3; --focus-ring: #f2a93b;
+    --disabled-fill: #2a2020; --disabled-border: #3e3333; --disabled-ink: #8a7f73;
+  }
+  html[data-season="spring"] { --bg: #1f0f14; --muted: #cfa6b6; --season: #6b2c43; --season-ink: #f29bbb; }
+  html[data-season="summer"] { --bg: #1d1608; --muted: #cdb67e; --season: #5a4510; --season-ink: #f5cf5f; }
+  html[data-season="autumn"] { --bg: #1d1109; --muted: #cfa883; --season: #6a4513; --season-ink: #eeb25a; }
+  html[data-season="winter"] { --bg: #0e1620; --muted: #9db6cc; --season: #25405c; --season-ink: #8dc2ee; }
+}
 
 #season-fx {
   position: fixed;

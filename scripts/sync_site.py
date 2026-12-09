@@ -61,7 +61,12 @@ def card_html():
 
 
 def tabs_html():
-    return '\n'.join(f'          <span class="repo-tab">{E(r["tabLabel"])}</span>' for r in DATA['repos'])
+    rows = ['          <button type="button" class="repo-tab" data-repo="" aria-pressed="true">All</button>']
+    rows += [
+        f'          <button type="button" class="repo-tab" data-repo="{E(r["owner"])}/{E(r["name"])}" aria-pressed="false">{E(r["tabLabel"])}</button>'
+        for r in DATA['repos']
+    ]
+    return '\n'.join(rows)
 
 
 # GitHub Pages cannot set response headers, so the policy also ships as a <meta> tag.

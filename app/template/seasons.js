@@ -90,7 +90,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     if (getCookie() === 'on') apply(true);
 
-    var el = document.querySelector('footer p');
+    var el = document.querySelector('footer .season-switch');
     if (!el) return;
     var clicks = 0, timer;
     var live = document.createElement('div');
@@ -112,10 +112,7 @@
         live.textContent = msg;
       }
     }
+    // A real <button>: Enter and Space fire click natively, so keyboard users get the same five presses.
     el.addEventListener('click', hit);
-    // keyboard users: Enter / Space five times
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(); }
-    });
   });
 })();
