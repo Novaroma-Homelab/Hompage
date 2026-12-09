@@ -47,7 +47,7 @@
             <p>JestingDart4369</p>
         </div>
         <nav>
-            <button class="hamburger-menu" id="menu-btn" aria-label="Open navigation menu"></button>
+            <button class="hamburger-menu" id="menu-btn" aria-label="Open navigation menu" aria-controls="nav-links" aria-expanded="false"></button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="portfolio.html">Portfolio</a></li>
                 <li><a href="Projects.html">Projects</a></li>
@@ -69,16 +69,17 @@
         <div class="activity-repo-tabs">
             <p>Showing Latest Commits from</p>
           <!-- sync:repo-tabs:start -->
-          <span class="repo-tab">Python Panel</span>
-          <span class="repo-tab">Französisch Quiz</span>
-          <span class="repo-tab">NovaRoma API</span>
-          <span class="repo-tab">Mainpage</span>
-          <span class="repo-tab">Novaroma VS Code</span>
-          <span class="repo-tab">Lernatelier Checker</span>
-          <span class="repo-tab">Lernatelier</span>
-          <span class="repo-tab">Discobox</span>
-          <span class="repo-tab">Python CLI Tools</span>
-          <span class="repo-tab">Ducky Script</span>
+          <button type="button" class="repo-tab" data-repo="" aria-pressed="true">All</button>
+          <button type="button" class="repo-tab" data-repo="JestingDart4369/Python_Panel" aria-pressed="false">Python Panel</button>
+          <button type="button" class="repo-tab" data-repo="C-Kaenel/Franzoesisch-Quiz" aria-pressed="false">Französisch Quiz</button>
+          <button type="button" class="repo-tab" data-repo="JestingDart4369/Api_Novaroma-Homelab" aria-pressed="false">NovaRoma API</button>
+          <button type="button" class="repo-tab" data-repo="JestingDart4369/Mainpage_Novaroma-Homelab" aria-pressed="false">Mainpage</button>
+          <button type="button" class="repo-tab" data-repo="JestingDart4369/novaroma-vscode" aria-pressed="false">Novaroma VS Code</button>
+          <button type="button" class="repo-tab" data-repo="JestingDart4369/lernatelier-checker-vscode" aria-pressed="false">Lernatelier Checker</button>
+          <button type="button" class="repo-tab" data-repo="JestingDart4369/Lernatelier" aria-pressed="false">Lernatelier</button>
+          <button type="button" class="repo-tab" data-repo="JestingDart4369/Discobox" aria-pressed="false">Discobox</button>
+          <button type="button" class="repo-tab" data-repo="JestingDart4369/Python-Comandline-tools" aria-pressed="false">Python CLI Tools</button>
+          <button type="button" class="repo-tab" data-repo="JestingDart4369/Ducky-script-public" aria-pressed="false">Ducky Script</button>
 <!-- sync:repo-tabs:end -->
         </div>
         </div>
@@ -121,7 +122,7 @@
     </main>
     <hr class="divider-bottom">
     <footer>
-        <p class="footer-copy" tabindex="0">© 2026 JestingDart4369 • novaroma-homelab.uk</p>
+        <p class="footer-copy"><button type="button" class="season-switch">© 2026 JestingDart4369 • novaroma-homelab.uk</button></p>
         <nav class="footer-nav">
             <a href="https://github.com/JestingDart4369" target="_blank" rel="noopener">Github</a>
             <a href="Projects.html">Projects</a>

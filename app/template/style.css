@@ -4,10 +4,17 @@
   --main: #5E282C;
   --text: #190607;
   --accent:   #EEE3C9;
-  --muted:  #a89880;
+  --muted:  #7e6e56;
+  --season: #eee3c9;
+  --season-ink: #886c2b;
+  --btn-pressed: #451d20;
+  --focus-ring: #190607;
+  --disabled-fill: #ebe8e2;
+  --disabled-border: #cfc8bc;
+  --disabled-ink: #857c6e;
   --line: 2px;
-  --corner-radius: 26px;
-  --pading: 1rem;
+  --corner-radius: 24px;
+  --padding: 1rem;
 }
 
 /* Reset & Base */
@@ -20,7 +27,7 @@
 body {
   background-color: var(--bg);
   color: var(--main);
-  font-family: 'Roboto', sans-serif;
+  font-family: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -88,7 +95,7 @@ nav {
 
 .nav-links a.active {
   background: var(--accent);
-  color: var(--Main);
+  color: var(--main);
   border-color: var(--accent);
 }
 
@@ -138,7 +145,7 @@ main {
   justify-content: center;
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
 }
 
 .Hero-sub {
@@ -224,7 +231,7 @@ main {
 }
 
 .info-block p {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   line-height: 1.5;
   color: var(--main);
 }
@@ -259,7 +266,7 @@ main {
   gap: 1rem;
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
 }
 
 .projects-section h2 {
@@ -290,7 +297,7 @@ main {
 }
 
 .project-card p {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--muted);
   margin-bottom: 0.8rem;
   line-height: 1.5;
@@ -322,13 +329,13 @@ main {
   gap: 1rem;
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
 }
 
 .activity-text {
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
   margin-bottom: 1.5rem;
 }
 .activity-text a {
@@ -344,18 +351,24 @@ main {
   padding-bottom: 1rem;
 
 }
-.activity-repo-tabs span {
+.activity-repo-tabs .repo-tab {
   border: var(--line) solid var(--accent);
   border-radius: 999px;
   padding: 0.2rem 0.8rem;
+  font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
   color: var(--main);
+  background: transparent;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.activity-repo-tabs span.active-tab {
+.activity-repo-tabs .repo-tab:hover { border-color: var(--main); }
+
+.activity-repo-tabs .repo-tab[aria-pressed="true"],
+.activity-repo-tabs .repo-tab.active-tab {
   background: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--main);
 }
 .activity-section h2 {
   font-size: 1.3rem;
@@ -371,7 +384,7 @@ main {
 .activity-commits {
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
 }
 .commit-list {
   flex: 1;
@@ -409,14 +422,14 @@ main {
   gap: 0.8rem;
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
 }
 /* Portfolio */
 .career-path {
   flex: 1;
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
 }
 .career-timeline {
   position: relative;
@@ -434,7 +447,7 @@ main {
   bottom: 0;
   width: 20px;
   border-radius: 999px;
-  background: linear-gradient(to top, white, var(--accent));
+  background: linear-gradient(to top, var(--bg), var(--accent));
 }
 .career-path h2 {
   font-size: 1.3rem;
@@ -468,7 +481,7 @@ main {
   font-size: 0.9rem;
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
 }
 
 .portfolio-aside {
@@ -483,19 +496,18 @@ main {
   gap: 0.8rem;
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
 }
 .profile-pic {
   width: 100%;
   border-radius: 8px;
   object-fit: cover;
-  border: 2px;
 }
 
 .techstack-block {
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
 }
 
 .techstack-block h3 {
@@ -519,7 +531,7 @@ main {
   gap: 1rem;
   border: var(--line) solid var(--accent);
   border-radius: var(--corner-radius);
-  padding: var(--pading);
+  padding: var(--padding);
 }
 
 .services-section h2 {
@@ -552,15 +564,9 @@ main {
 }
 
 .service-card p {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--main);
   line-height: 1.5;
-  margin-bottom: 0.8rem;
-}
-
-.service-badge {
-  height: 28px;
-  width: auto;
   margin-bottom: 0.8rem;
 }
 
@@ -711,48 +717,71 @@ footer {
     justify-content: center;
   }
 }
-/* Interaction states: default / hover / focus / active / disabled */
-a:focus-visible,
-button:focus-visible,
-.btn-primary:focus-visible,
-.btn-secondary:focus-visible,
-.btn-api:focus-visible,
-.footer-nav a:focus-visible,
-.nav-links a:focus-visible,
-.hamburger-menu:focus-visible,
-.footer-copy:focus-visible {
-  outline: 3px solid var(--main);
-  outline-offset: 3px;
+/* Interaction states: default / hover / active / focus / disabled (Nova Roma design system) */
+.btn-primary, .btn-secondary, .btn-api {
+  display: inline-block; cursor: pointer; font-family: inherit; line-height: normal;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.btn-primary:active, .btn-api:active { background-color: var(--btn-pressed); border-color: var(--btn-pressed); color: var(--bg); transform: scale(0.98); }
+.btn-secondary:active { background-color: var(--accent); border-color: var(--main); color: var(--main); transform: scale(0.98); }
+
+a:focus-visible, button:focus-visible, .season-switch:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
   border-radius: 6px;
 }
 
-a:active,
-button:active,
-.btn-primary:active,
-.btn-secondary:active,
-.btn-api:active,
-.footer-nav a:active {
-  transform: scale(0.98);
-  filter: brightness(0.9);
+.hamburger-menu:hover { filter: brightness(0.95); cursor: pointer; }
+
+.btn-primary:disabled, .btn-primary[aria-disabled="true"], .btn-api:disabled, .btn-api[aria-disabled="true"] {
+  background-color: var(--disabled-fill); border-color: var(--disabled-border); color: var(--disabled-ink);
+  cursor: not-allowed; pointer-events: none; transform: none;
+}
+.btn-secondary:disabled, .btn-secondary[aria-disabled="true"], button:disabled {
+  background-color: transparent; border-color: var(--disabled-border); color: var(--disabled-ink);
+  cursor: not-allowed; pointer-events: none; transform: none;
 }
 
-.hamburger-menu:hover,
-button:hover {
-  filter: brightness(0.95);
-  cursor: pointer;
+/* Links inside running text are underlined: colour alone never marks a link */
+.hero-text a, .portfolio-text a, .info-block p a, .project-card p a, .service-card p a,
+.projects-section > p a, .services-section > p a, .activity-section > p a, .activity-text p a, .techstack-block p a {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.hero-text a:hover, .portfolio-text a:hover, .info-block p a:hover, .project-card p a:hover, .service-card p a:hover,
+.projects-section > p a:hover, .services-section > p a:hover, .activity-section > p a:hover, .activity-text p a:hover, .techstack-block p a:hover {
+  color: var(--main); text-decoration-thickness: 2px;
 }
 
-button:disabled,
-[aria-disabled="true"] {
-  opacity: 0.5;
-  filter: grayscale(1);
-  cursor: not-allowed;
-  pointer-events: none;
+/* Hidden seasons toggle: a real button that looks like the copyright text */
+.season-switch { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; }
+.footer-copy { cursor: default; }
+
+/* Touch targets: 44px minimum on phones */
+@media (max-width: 768px) {
+  .nav-links a, .footer-nav a, .btn-primary, .btn-secondary, .btn-api, .repo-tab {
+    min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .hamburger-menu { min-width: 44px; min-height: 44px; }
+  .season-switch { min-height: 44px; }
 }
 
-/* Hidden seasons toggle lives on the footer copyright line: looks like plain text */
-.footer-copy {
-  cursor: default;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
+/* Reduced motion: every animation and transition stops, including the press scale */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+  .btn-primary:active, .btn-secondary:active, .btn-api:active { transform: none !important; }
+}
+
+/* Increased contrast: outlines and secondary text move to the brand ink */
+@media (prefers-contrast: more) {
+  .Hero, .Hero-sub, .info-block, .tag, .tag-icon, .projects-section, .project-card, .activity-section, .activity-text,
+  .repo-tab, .activity-commits, .commit-item, .activity-profile, .career-path, .career-item,
+  .portfolio-text, .portfolio-profile, .techstack-block, .services-section, .service-card,
+  .btn-secondary:not(:disabled):not([aria-disabled="true"]), .footer-nav a, .nav-links.open, .nav-links a:hover {
+    border-color: var(--main);
+  }
+  .project-card p, .card-stats { color: var(--main); }
+  a:hover { color: var(--main); }
 }

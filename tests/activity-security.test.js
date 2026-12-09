@@ -9,13 +9,16 @@ const script = fs.readFileSync(path.join(__dirname, '../app/template/activity.js
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../app/template/site-data.json'), 'utf8'));
 const repoCount = data.repos.length;
 
-async function render(message, { fail = false, snapshot = null } = {}) {
+async function render(message, { fail = false, snapshot = null, tabs = [] } = {}) {
   const writes = [];
   const requested = [];
   function element(tag) {
     return {
       tag, children: [], classList: { toggle() {} },
-      textContent: '', addEventListener() {},
+      textContent: '', attrs: {}, handlers: {},
+      addEventListener(name, fn) { this.handlers[name] = fn; },
+      setAttribute(k, v) { this.attrs[k] = v; },
+      getAttribute(k) { return k === 'data-repo' ? this.repo : this.attrs[k]; },
       appendChild(child) { this.children.push(child); },
       set innerHTML(value) { if (value) writes.push(value); },
     };
@@ -26,6 +29,7 @@ async function render(message, { fail = false, snapshot = null } = {}) {
     document: {
       getElementById: id => id === 'commit-list' ? list : element('button'),
       createElement: element,
+      querySelectorAll: () => tabs,
     },
     fetch: async url => {
       requested.push(url);
@@ -81,4 +85,20 @@ test('static hosting: renders the commits.json snapshot newest first without hit
   assert.equal(list.children[0].children[1].textContent, 'Could not load commits.');
   assert.equal(list.children[1].children[1].textContent, '<b>new</b>');
   assert.equal(list.children[2].children[1].textContent, 'old');
+});
+
+test('repo tabs are buttons that filter the feed and set aria-pressed', async () => {
+  const snapshot = { commits: [
+    { repo: 'o/a', message: 'from a', when: '2026-01-01T00:00:00Z' },
+    { repo: 'o/b', message: 'from b', when: '2026-02-01T00:00:00Z' },
+  ], failed: [] };
+  const mk = repo => { const t = { repo, attrs: { 'aria-pressed': 'false' }, handlers: {}, classList: { toggle() {} },
+    addEventListener(n, f) { this.handlers[n] = f; }, setAttribute(k, v) { this.attrs[k] = v; },
+    getAttribute(k) { return k === 'data-repo' ? this.repo : this.attrs[k]; } }; return t; };
+  const tabs = [mk(''), mk('o/a'), mk('o/b')];
+  const { list } = await render('unused', { snapshot, tabs });
+  assert.equal(list.children.length, 2);
+  tabs[1].handlers.click();
+  assert.equal(tabs[1].attrs['aria-pressed'], 'true');
+  assert.equal(tabs[0].attrs['aria-pressed'], 'false');
 });

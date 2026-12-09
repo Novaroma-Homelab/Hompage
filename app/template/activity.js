@@ -32,9 +32,19 @@
     });
   }
 
-  function render(list, commits, failed) {
+  function render(list, commits, failed, only) {
     list.innerHTML = '';
+    if (only) {
+      commits = commits.filter(function (c) { return c.repo === only; });
+      failed = failed.filter(function (r) { return r === only; });
+    }
     failed.forEach(function (repo) { list.appendChild(commitItem(repo, 'Could not load commits.')); });
+    if (!commits.length && !failed.length) {
+      var empty = document.createElement('p');
+      empty.className = 'loading-msg';
+      empty.textContent = 'No commits to show.';
+      list.appendChild(empty);
+    }
     commits.sort(function (a, b) { return b.when < a.when ? -1 : b.when > a.when ? 1 : 0; });
     commits.slice(0, MAX_ITEMS).forEach(function (c) {
       list.appendChild(commitItem(c.repo, c.message, formatDate(c.when)));
@@ -80,13 +90,30 @@
       }
     }
     render(list, data.commits, data.failed);
+    bindTabs(list, data);
+  }
+
+  // Repo tabs are real buttons: aria-pressed marks the current filter.
+  function bindTabs(list, data) {
+    var tabs = document.querySelectorAll('.repo-tab');
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.addEventListener('click', function () {
+        Array.prototype.forEach.call(tabs, function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-pressed', on ? 'true' : 'false');
+          t.classList.toggle('active-tab', on);
+        });
+        render(list, data.commits, data.failed, tab.getAttribute('data-repo'));
+      });
+    });
   }
 
   function init() {
     var btn = document.getElementById('menu-btn');
     btn.addEventListener('click', function () {
-      document.getElementById('nav-links').classList.toggle('open');
-      btn.classList.toggle('open');
+      var open = document.getElementById('nav-links').classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     loadCommits();
   }

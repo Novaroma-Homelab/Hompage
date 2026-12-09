@@ -6,7 +6,8 @@
   var navLinks = document.getElementById('nav-links');
   if (menuBtn && navLinks) {
     menuBtn.addEventListener('click', function () {
-      navLinks.classList.toggle('open');
+      var open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
 
